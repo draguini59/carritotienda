@@ -1,103 +1,184 @@
 <script setup>
-import { ref } from 'vue';
-const isFavorite = ref(false);
-const isAddedToCart = ref(false);
+import { storeToRefs } from 'pinia'
+import { useCarritoStore } from '../stores/carrito.js'
+
+const carritoStore = useCarritoStore()
+const { totalArticulos } = storeToRefs(carritoStore)
+const { agregarProducto } = carritoStore
+
+const productos = [
+  {
+    id: 1,
+    nombre: 'Carrie',
+    categoria: 'Terror',
+    marca: 'Stephen King',
+    precioRegular: 399,
+    precioDescuento: 319,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780307743664-L.jpg',
+    especificaciones: ['Tapa blanda', 'Terror', 'Novela'],
+  },
+  {
+    id: 2,
+    nombre: 'Dracula',
+    categoria: 'Terror',
+    marca: 'Bram Stoker',
+    precioRegular: 349,
+    precioDescuento: 279,
+    imagen: 'https://ia800100.us.archive.org/view_archive.php?archive=/5/items/l_covers_0012/l_covers_0012_62.zip&file=0012622155-L.jpg',
+    especificaciones: ['Tapa blanda', 'Terror gótico', 'Clásico'],
+  },
+  {
+    id: 3,
+    nombre: 'Frankenstein',
+    categoria: 'Terror',
+    marca: 'Mary Shelley',
+    precioRegular: 329,
+    precioDescuento: 259,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780141439471-L.jpg',
+    especificaciones: ['Tapa blanda', 'Ciencia ficción', 'Clásico'],
+  },
+  {
+    id: 4,
+    nombre: 'La paciente silenciosa',
+    categoria: 'Suspenso',
+    marca: 'Alex Michaelides',
+    precioRegular: 449,
+    precioDescuento: 359,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9781250301697-L.jpg',
+    especificaciones: ['Tapa blanda', 'Thriller psicológico', 'Misterio'],
+  },
+  {
+    id: 5,
+    nombre: '1984',
+    categoria: 'Distopía',
+    marca: 'George Orwell',
+    precioRegular: 379,
+    precioDescuento: 299,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg',
+    especificaciones: ['Tapa blanda', '328 páginas', 'Clásico'],
+  },
+  {
+    id: 6,
+    nombre: 'Matar a un ruiseñor',
+    categoria: 'Novela',
+    marca: 'Harper Lee',
+    precioRegular: 399,
+    precioDescuento: 319,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg',
+    especificaciones: ['Tapa blanda', 'Drama', 'Clásico'],
+  },
+  {
+    id: 7,
+    nombre: 'El dador de recuerdos',
+    categoria: 'Distopía',
+    marca: 'Lois Lowry',
+    precioRegular: 329,
+    precioDescuento: 259,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780544336261-L.jpg',
+    especificaciones: ['Tapa blanda', 'Ciencia ficción', 'Juvenil'],
+  },
+  {
+    id: 8,
+    nombre: 'Iliada',
+    categoria: 'Épica',
+    marca: 'Homero',
+    precioRegular: 379,
+    precioDescuento: 299,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780140275360-L.jpg',
+    especificaciones: ['Tapa blanda', 'Poesía épica', 'Clásico'],
+  },
+  {
+    id: 9,
+    nombre: 'Odisea',
+    categoria: 'Épica',
+    marca: 'Homero',
+    precioRegular: 379,
+    precioDescuento: 299,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780140268867-L.jpg',
+    especificaciones: ['Tapa blanda', 'Poesía épica', 'Clásico'],
+  },
+  {
+    id: 10,
+    nombre: 'Fahrenheit 451',
+    categoria: 'Distopía',
+    marca: 'Ray Bradbury',
+    precioRegular: 349,
+    precioDescuento: 279,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9781451673319-L.jpg',
+    especificaciones: ['Tapa blanda', 'Ciencia ficción', 'Clásico'],
+  },
+  {
+    id: 11,
+    nombre: 'Harry Potter y la piedra filosofal',
+    categoria: 'Fantasía',
+    marca: 'J. K. Rowling',
+    precioRegular: 459,
+    precioDescuento: 379,
+    imagen: 'https://covers.openlibrary.org/b/isbn/9780590353427-L.jpg',
+    especificaciones: ['Tapa blanda', 'Fantasía', 'Juvenil'],
+  },
+]
 </script>
 
-
 <template>
-  <v-container class="fill-height justify-center">
-    <v-row justify="center">
-      <v-col cols="12" sm="8" md="6" lg="4">
-        <v-card class="mx-auto rounded-xl" elevation="8">
-          <v-img
-            height="200"
-            src="https://i5.walmartimages.com/seo/Samsung-Galaxy-Tab-A9-Plus-5G-Wifi-Cellular-11-inch-Wifi-Cellular-Tablet-64-GB-4GB-RAM-2024-Brand-New_6b847829-271e-40c7-859d-f9786e125262.ca978a02fcb8c802f71af6ae98ab9361.jpeg
-"
-            cover
-            class="align-start text-white"
-          >
-            
-            <div class="d-flex justify-end pa-2">
-              <v-btn
-                icon
-                size="small"
-                color="surface"
-                class="elevation-2"
-                @click="isFavorite = !isFavorite"
-              >
-                <v-icon :color="isFavorite ? 'red' : 'grey'">
-                  {{ isFavorite ? 'mdi-heart' : 'mdi-heart-outline' }}
-                </v-icon>
-              </v-btn>
-            </div>
-          </v-img>
+  <v-container class="py-6">
+    <h1 class="text-h4 mb-2">Libros</h1>
+    <p class="mb-6">Artículos en tu carrito: <strong>{{ totalArticulos }}</strong></p>
 
-
-          
-          <v-card-text class="pt-4">
-            
+    <v-row>
+      <v-col v-for="producto in productos" :key="producto.id" cols="12" sm="6" lg="4">
+        <v-card class="rounded-xl h-100" elevation="4">
+          <v-img :src="producto.imagen" height="350" contain class="pa-3 bg-surface-variant" />
+          <v-card-text>
             <div class="d-flex justify-space-between align-center mb-1">
-              <span class="text-caption text-uppercase font-weight-bold text-primary">
-                Samsung
+              <span
+                class="text-caption text-uppercase font-weight-bold"
+                style="color: rgb(var(--v-theme-on-surface))"
+              >
+                {{ producto.marca }}
               </span>
               <v-chip size="x-small" color="secondary" variant="tonal">
-                Electrónica
+                {{ producto.categoria }}
               </v-chip>
             </div>
 
+            <h2 class="text-h6 font-weight-bold mb-3">{{ producto.nombre }}</h2>
 
-            <h3 class="text-h6 font-weight-bold mb-1">
-              Tableta Samsung Galaxy Tab A9+
-            </h3>
-
-
-            <!-- Valoración en estrellas -->
-            <div class="d-flex align-center ga-1 mb-3">
-              <v-icon color="amber" size="small">mdi-star</v-icon>
-              <v-icon color="amber" size="small">mdi-star</v-icon>
-              <v-icon color="amber" size="small">mdi-star</v-icon>
-              <v-icon color="amber" size="small">mdi-star</v-icon>
-              <v-icon color="amber" size="small">mdi-star-half-full</v-icon>
-              <span class="text-caption text-medium-emphasis ml-1">(4.5)</span>
-            </div>
-
-
-            <div class="d-flex ga-1 mb-4">
-              <v-chip size="small" color="primary" variant="tonal">512 GB almacenamiento</v-chip>
-              <v-chip size="small" color="success" variant="tonal">8 GB RAM</v-chip>
-              <v-chip size="small" color="info" variant="tonal">10.4” Pantalla</v-chip>
-            </div>
-        
-            <div class="my-2 border-top border-bottom py-2 d-flex align-center justify-space-between">
-              <div>
-                <div class="text-caption text-decoration-line-through text-medium-emphasis">
-                  $8999.99
-                </div>
-                <div class="text-h6 font-weight-bold text-success">
-                  $8299.99
-                </div>
-              </div>
-              <v-chip size="x-small" color="error" variant="flat">
-                Ahorras $700
+            <div class="d-flex flex-wrap ga-1 mb-4">
+              <v-chip
+                v-for="especificacion in producto.especificaciones"
+                :key="especificacion"
+                size="small"
+                variant="tonal"
+              >
+                {{ especificacion }}
               </v-chip>
+            </div>
+
+            <div class="d-flex align-center ga-2">
+              <span class="text-h6 font-weight-bold text-success">
+                ${{ producto.precioDescuento.toFixed(2) }}
+              </span>
+              <span class="text-body-2 text-decoration-line-through text-medium-emphasis">
+                ${{ producto.precioRegular.toFixed(2) }}
+              </span>
             </div>
           </v-card-text>
-          
+
           <v-card-actions class="px-4 pb-4">
             <v-btn
               block
-              size="large"
-              :color="isAddedToCart ? 'success' : 'primary'"
-              :variant="isAddedToCart ? 'outlined' : 'flat'"
-              :prepend-icon="isAddedToCart ? 'mdi-check' : 'mdi-cart-plus'"
-              @click="isAddedToCart = !isAddedToCart"
+              color="primary"
+              prepend-icon="mdi-cart-plus"
+              style="color: rgb(var(--v-theme-on-surface))"
+              @click="agregarProducto(producto)"
             >
-              {{ isAddedToCart ? 'Agregado al Carrito' : 'Agregar al Carrito' }}
+              Agregar al carrito
             </v-btn>
           </v-card-actions>
         </v-card>
       </v-col>
     </v-row>
+
   </v-container>
 </template>

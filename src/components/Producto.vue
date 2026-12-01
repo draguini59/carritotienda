@@ -13,13 +13,13 @@ const rating = ref(4.5)
 
 // --- DATOS DEL PRODUCTO ---
 const product = ref({
-  name: 'Audífonos Inalámbricos Noise Cancelling',
-  category: 'Audio',
-  brand: 'Sony',
-  regularPrice: 299.99,
-  discountPrice: 229.99,
-  specs: ['Bluetooth 5.2', 'Cancelación de Ruido', 'Batería 30h'],
-  image: 'https://picsum.photos/500/300?random=2'
+  name: 'Cien años de soledad',
+  category: 'Novela',
+  brand: 'Gabriel García Márquez',
+  regularPrice: 499,
+  discountPrice: 399,
+  specs: ['Tapa blanda', '471 páginas', 'Realismo mágico'],
+  image: 'https://covers.openlibrary.org/b/isbn/9788437604947-L.jpg'
 })
 
 // Método para alternar el estado del carrito
@@ -55,7 +55,7 @@ const toggleFavorite = () => {
             <v-btn
               icon
               size="small"
-              :color="isFavorite ? 'red' : 'surface'"
+              :color="isFavorite ? 'accent' : 'surface'"
               variant="flat"
               class="elevation-2"
               @click="toggleFavorite"
@@ -69,7 +69,10 @@ const toggleFavorite = () => {
             
             <!-- Encabezado: Categoría y Marca en texto secundario -->
             <div class="d-flex justify-space-between align-center mb-1">
-              <span class="text-caption text-uppercase font-weight-bold text-primary">
+              <span
+                class="text-caption text-uppercase font-weight-bold"
+                style="color: rgb(var(--v-theme-on-surface))"
+              >
                 {{ product.category }}
               </span>
               <span class="text-caption text-medium-emphasis">
@@ -86,7 +89,7 @@ const toggleFavorite = () => {
             <div class="d-flex align-center ga-2 mb-3">
               <v-rating
                 v-model="rating"
-                color="amber"
+                color="warning"
                 density="compact"
                 half-increments
                 readonly
@@ -137,7 +140,7 @@ const toggleFavorite = () => {
             <v-btn
               block
               size="large"
-              :color="isAddedToCart ? 'success' : 'primary'"
+              :color="isAddedToCart ? 'accent' : 'primary'"
               :variant="isAddedToCart ? 'tonal' : 'flat'"
               :prepend-icon="isAddedToCart ? 'mdi-cart-check' : 'mdi-cart-plus'"
               @click="toggleCart"

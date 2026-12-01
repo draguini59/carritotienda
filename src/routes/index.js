@@ -8,7 +8,7 @@ const router = createRouter({
     path : '/',
     name : 'home',
     component : () => import('../components/home.vue')
-  }, 
+  },
   {
     path : '/login',
     name : 'login',
@@ -54,6 +54,16 @@ const router = createRouter({
   name : 'RegistroSesion',
   component : () => import('../components/RegistroSesion.vue')
   },
+{
+  path : '/navbar',
+  name : 'navbar',
+  component : () => import('../components/navBar.vue')
+},
+{
+  path : '/tienda',
+  name : 'tienda',
+  component : () => import('../components/tienda.vue')
+}
 ]
 });
 

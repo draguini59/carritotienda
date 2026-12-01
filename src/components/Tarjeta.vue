@@ -19,7 +19,7 @@ const isFollowing = ref(false);
             height="140"
             src="https://picsum.photos/500/300?random=1"
             cover
-            class="align-end text-white"
+            class="align-end text-primary"
           >
             <!-- Título superpuesto sobre la imagen con degradado -->
             <v-card-title class="bg-gradient-to-t">
@@ -68,7 +68,7 @@ const isFollowing = ref(false);
             <v-btn
               block
               size="large"
-              :color="isFollowing ? 'grey-lighten-2' : 'primary'"
+              :color="isFollowing ? 'secondary' : 'primary'"
               :variant="isFollowing ? 'outlined' : 'flat'"
               :prepend-icon=" isFollowing ? 'mdi-check' : 'mdi-account-plus'"
               @click="isFollowing = !isFollowing"

@@ -1,7 +1,14 @@
-<script setup></script>
+<script setup>
+import navBar from './components/navBar.vue'
+</script>
 
 <template>
-<RouterView></RouterView>
+  <v-app>
+    <navBar />
+    <v-main>
+      <RouterView />
+    </v-main>
+  </v-app>
 </template>
 
 <style scoped></style>

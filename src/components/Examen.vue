@@ -13,13 +13,13 @@ const rating = ref(4.5);
             height="140"
             src="https://picsum.photos/500/300?random=1"
             cover
-            class="align-end text-white"
+            class="align-end text-primary"
           >
           <v-chip
          size="small"
-         color="grey-darken-1"
+         color="accent"
          variant="flat"
-         class="text-white font-weight-medium position-absolute ma-2"
+         class="font-weight-medium position-absolute ma-2"
          style="top: 0; left: 0; z-index: 1;"
              >
              Intermedio
@@ -46,7 +46,7 @@ const rating = ref(4.5);
              <div class="d-flex justify-center align-center mb-4"> 
             <v-rating
                 v-model="rating"
-                color="amber"
+              color="warning"
                 density="compact"
                 half-increments
                 size="small"
@@ -70,7 +70,7 @@ const rating = ref(4.5);
             <v-btn
               block
               size="large"
-              :color="isEnrolled ? 'success' : 'primary'"
+              :color="isEnrolled ? 'secondary' : 'primary'"
               :variant="isEnrolled ? 'tonal' : 'flat'"
               @click="isEnrolled = !isEnrolled"
               class="text-one"

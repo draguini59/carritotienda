@@ -43,7 +43,7 @@ const birthdate = ref(new Date().toISOString().substr(0,10))
 div{
     margin-top:1rem;
     padding: 1rem;
-    border:1px solid blue;
+    border:1px solid rgb(var(--v-theme-primary));
     border-radius:8px;
     width: 200px;
   }

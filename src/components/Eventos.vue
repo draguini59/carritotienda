@@ -69,9 +69,9 @@ const datos = {
     max-width: 450px;
     margin: 40px auto;
     padding: 25px;
-    background: #ffffff;
+    background: rgb(var(--v-theme-surface));
     border-radius: 14px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    box-shadow: 0 4px 20px rgba(var(--v-theme-on-surface), 0.08);
     font-family: 'Inter', sans-serif;
 }
 
@@ -83,7 +83,7 @@ const datos = {
 
 .formulario label {
     font-weight: 600;
-    color: #333;
+    color: rgb(var(--v-theme-on-surface));
     margin-bottom: 4px;
 }
 
@@ -92,7 +92,7 @@ const datos = {
 .formulario textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #dcdcdc;
+    border: 1px solid rgb(var(--v-theme-surface-variant));
     border-radius: 8px;
     font-size: 15px;
     transition: all .2s ease;
@@ -101,8 +101,8 @@ const datos = {
 .formulario input[type="text"]:focus,
 .formulario select:focus,
 .formulario textarea:focus {
-    border-color: #6a5acd;
-    box-shadow: 0 0 4px rgba(106, 90, 205, 0.4);
+    border-color: rgb(var(--v-theme-accent));
+    box-shadow: 0 0 4px rgba(var(--v-theme-accent), 0.4);
     outline: none;
 }
 
@@ -123,15 +123,15 @@ const datos = {
 
 input[type="file"] {
     padding: 10px;
-    background: #f7f7f7;
+    background: rgb(var(--v-theme-background));
     border-radius: 8px;
 }
 
 button[type="submit"] {
     margin-top: 10px;
     padding: 12px;
-    background: #6a5acd;
-    color: white;
+    background: rgb(var(--v-theme-primary));
+    color: rgb(var(--v-theme-on-primary));
     border: none;
     border-radius: 8px;
     font-size: 16px;
@@ -141,6 +141,7 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-    background: #5848c2;
+    background: rgb(var(--v-theme-accent));
+    color: rgb(var(--v-theme-on-accent));
 }
 </style>

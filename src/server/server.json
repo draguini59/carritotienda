@@ -1,0 +1,16 @@
+{
+  "usuarios": [
+    {
+      "username": "Emmanuel",
+      "controluser": "24640242",
+      "email": "saucedap1906@gmail.com",
+      "id": 1
+    },
+    {
+      "username": "LuisA",
+      "controluser": "24640243",
+      "email": "valadezluisangel@gmail.com",
+      "id": 2
+    }
+  ]
+}
