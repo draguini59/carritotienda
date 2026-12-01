@@ -1,9 +1,9 @@
 <script setup>
 import {ref} from 'vue';
 const message = "Hello from the home component";
-const name = "Emmanuel";
+const name = "Ernesto Belmonte";
 const servidor = ref({
-  name : 'Emmanuel Sauceda',
+  name : 'Ernesto Belmonte',
   control : '24640242',
   carrera : 'Ing TICS',
   estado : 'inscrito', //'inscrito','baja_temporal','especial'

@@ -5,7 +5,16 @@ const router = createRouter({
   history: createWebHistory(),
   routes : [
     {
-    path : '/',
+      path: '/',
+      redirect: { name: 'compras' }
+    },
+    {
+  path : '/',
+  name : 'compras',
+  component : () => import('../components/compras.vue')
+  },
+    {
+    path : '/home',
     name : 'home',
     component : () => import('../components/home.vue')
   },
@@ -44,11 +53,7 @@ const router = createRouter({
   name : 'Examen',
   component : () => import('../components/Examen.vue')
   },
-  {
-  path : '/compras',
-  name : 'compras',
-  component : () => import('../components/compras.vue')
-  },
+  
   {
   path : '/RegistroSesion',
   name : 'RegistroSesion',
